@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "픽스 PiCkSS",
+  "version": "2.0.0",
+  "description": "디자인 QA를 위한 CSS 검사 및 Jira 이슈 등록 도구",
+  "permissions": [
+    "activeTab",
+    "sidePanel",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "픽스 PiCkSS"
+  },
+  "options_page": "options/options.html",
+  "icons": {}
+}

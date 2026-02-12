@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>픽스 PiCkSS</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div id="app">
+
+    <header>
+      <div class="hdr-left">
+        <div class="logo">DQ</div>
+        <span class="title">픽스 PiCkSS</span>
+      </div>
+      <button id="btn-settings" class="icon-btn" title="Jira 설정">⚙</button>
+    </header>
+
+    <!-- Start -->
+    <div id="v-start" class="view active">
+      <div class="center-content">
+        <div class="big-icon">🔍</div>
+        <h2>CSS 검사 시작</h2>
+        <p>요소를 클릭해서 CSS를 확인하고<br>Jira에 등록하세요</p>
+        <button id="btn-activate" class="btn-primary">인스펙션 시작</button>
+      </div>
+      <div class="steps-hint">
+        <div class="step"><b>1</b> 요소 클릭 → CSS 확인</div>
+        <div class="step"><b>2</b> 변경 필요한 속성 체크</div>
+        <div class="step"><b>3</b> 변경값 입력 & Jira 등록</div>
+      </div>
+    </div>
+
+    <!-- Inspecting -->
+    <div id="v-inspect" class="view">
+      <div class="center-content">
+        <div class="pulse"></div>
+        <p class="fw600">페이지에서 요소를 클릭하세요</p>
+        <span class="hint">ESC로 취소 · 자식 요소 클릭으로 드릴다운</span>
+      </div>
+    </div>
+
+    <!-- Properties -->
+    <div id="v-props" class="view">
+      <div id="el-info" class="el-info">
+        <div id="el-path" class="el-path"></div>
+        <div class="el-sel-row">
+          <code id="el-sel"></code>
+        </div>
+      </div>
+      <div id="prop-list" class="prop-list"></div>
+      <div class="foot">
+        <div id="chk-count" class="chk-count"></div>
+        <button id="btn-jira" class="btn-primary" disabled>Jira 티켓 생성 →</button>
+      </div>
+    </div>
+
+    <!-- Jira -->
+    <div id="v-jira" class="view">
+      <div class="sub-header">
+        <button id="btn-back" class="btn-back">‹</button>
+        <span class="fw600">Jira 티켓 생성</span>
+        <span id="badge" class="badge"></span>
+      </div>
+      <div class="jira-scroll">
+        <div class="jira-form">
+          <label>프로젝트<div id="ss-proj" class="ss-wrap"></div></label>
+          <label>상위 이슈<div id="ss-epic" class="ss-wrap"></div></label>
+          <label>이슈 유형<div id="ss-type" class="ss-wrap"></div></label>
+          <label>우선순위<div id="ss-pri" class="ss-wrap"></div></label>
+          <label>담당자<div id="ss-user" class="ss-wrap"></div></label>
+          <div class="jira-mode-row">
+            <span>등록 방식</span>
+            <div class="jira-mode-toggle">
+              <button id="mode-multi" class="mode-btn active">개별 티켓</button>
+              <button id="mode-single" class="mode-btn">하나의 티켓</button>
+            </div>
+          </div>
+          <div id="single-title-row" class="single-title-row" style="display:none">
+            <label>티켓 제목<input id="single-title" class="change-inp" placeholder="PiCkSS 수정 요청" value=""></label>
+          </div>
+        </div>
+        <div id="tkt-preview" class="tkt-preview"></div>
+      </div>
+      <div class="foot">
+        <div id="j-status" class="j-status"></div>
+        <button id="btn-submit" class="btn-primary">이슈 등록</button>
+      </div>
+    </div>
+
+    <!-- Done -->
+    <div id="v-done" class="view">
+      <div id="done-body" class="done-body"></div>
+      <div class="foot">
+        <button id="btn-reset" class="btn-primary">새로운 QA 시작 →</button>
+      </div>
+    </div>
+
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
